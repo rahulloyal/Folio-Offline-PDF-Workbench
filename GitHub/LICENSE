@@ -1,7 +1,7 @@
 FREEWARE SOFTWARE LICENSE
 
 Folio - Offline PDF Workbench
-Version 1.1.0 (Build 2)
+Version 1.2.0 (Build 3)
 Copyright (c) 2026 Rahul Loyal Dalmas
 Powered by Shruhh Inc (India)
 Support: itsrahulloyaldalmas@gmail.com
@@ -10,17 +10,21 @@ GRANT OF FREEWARE LICENSE
 
 1. Free Use: Permission is hereby granted, free of charge, to any individual or
    organization to download, install, and use the Folio application ("Software")
-   on Android, Web, and supported platforms for personal, educational, and
-   general day-to-day PDF processing tasks without subscription fees, telemetry,
-   or cloud API requirements.
+   on Android (Google Play / APK), Windows Desktop, and Web for personal,
+   educational, and lawful business PDF processing tasks without subscription
+   fees or external AI API requirements.
 
-2. Offline Operation: All PDF summarization, question answering, merging,
-   splitting, conversion, watermarking, and security operations included in the
-   Software execute locally on the user's device.
+2. On-Device Processing & Optional Features: All PDF summarization, question
+   answering, OCR, translation processing, editing, merging, splitting, conversion,
+   watermark removal, scanning, and security operations execute locally on the
+   user's device. Optional user sign-in (Firebase Auth), announcement alerts, and
+   local Wi-Fi Folio Drop sharing operate under the published Privacy Policy and
+   Terms & Conditions.
 
 3. Restrictions: You may not misrepresent the origin of the Software, remove
    developer or organization attribution (Rahul Loyal Dalmas / Shruhh Inc), or
-   repackage and sell the unmodified binaries as a paid product.
+   repackage and sell the unmodified binaries as a paid or competing standalone
+   product.
 
 4. Disclaimer of Warranty: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY
    OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES

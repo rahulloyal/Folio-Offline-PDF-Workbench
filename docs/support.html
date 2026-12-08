@@ -4,12 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support &amp; FAQ — Folio Offline PDF Workbench</title>
+  <link rel="icon" type="image/png" href="folio-logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="container">
     <header>
-      <a class="brand" href="index.html">Folio</a>
+      <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:10px;">
+        <img src="folio-logo.png" alt="Folio" width="28" height="28" style="border-radius:7px;" />
+        <span>Folio</span>
+      </a>
       <nav>
         <a href="index.html">Overview</a>
         <a href="privacy-policy.html">Privacy Policy</a>
@@ -19,29 +23,39 @@
     </header>
 
     <h1>Help &amp; Support</h1>
-    <p class="meta">Folio — Offline PDF Workbench &middot; Developer Support (Rahul Loyal Dalmas / Shruhh Inc, India)</p>
+    <p class="meta">Folio — Offline PDF Workbench (v1.2.0) &middot; Developer Support (Rahul Loyal Dalmas / Shruhh Inc, India)</p>
 
     <div class="card">
       <h2>Contact Developer Support</h2>
-      <p>If you experience a bug, need help with a PDF workflow, or have a privacy/legal question, email us directly:</p>
+      <p>If you experience a bug, need help with a PDF workflow, or have an account/privacy request, email us directly:</p>
       <p><strong>Support Email:</strong> <a href="mailto:itsrahulloyaldalmas@gmail.com">itsrahulloyaldalmas@gmail.com</a></p>
-      <p>When reporting an issue, please include your Android version, Folio app version (found in Settings &rarr; Privacy, Legal &amp; Support), and the tool name.</p>
+      <p>When reporting an issue, please include your device/OS version, Folio app version (found in Settings), and the tool name.</p>
       <p><a class="btn" href="mailto:itsrahulloyaldalmas@gmail.com?subject=Folio%20PDF%20Workbench%20Support">Email Support</a></p>
     </div>
 
     <div class="card">
       <h2>Does Folio upload my PDFs or use external AI APIs?</h2>
-      <p>No. Folio operates 100% offline. Summarization, Q&amp;A, conversions, watermark tools, and security operations execute locally on your device.</p>
+      <p>No. All PDF reading, summarization, Q&amp;A, editing, conversions, watermark tools, and security operations run locally on your device.</p>
     </div>
 
     <div class="card">
-      <h2>Where are my exported PDFs and files saved?</h2>
-      <p>On Android, tapping Download saves files directly to your device Downloads folder (<code>Download/</code>). You can also use Share to send files to another app.</p>
+      <h2>Do I need an account to use Folio?</h2>
+      <p>No. Account sign-in is optional&mdash;you can select <strong>Continue offline for now</strong> anytime, or sign in via Email or Google.</p>
     </div>
 
     <div class="card">
-      <h2>Why did Summarizer or Ask in PDF find little or no text?</h2>
-      <p>Scanned image-only PDFs do not contain selectable text layers. Folio processes embedded PDF text offline without cloud OCR.</p>
+      <h2>How do I permanently delete my Folio account?</h2>
+      <p>Open <em>Settings</em> inside Folio and select <strong>Delete Account Permanently</strong>. Your Firebase account and credentials are erased immediately.</p>
+    </div>
+
+    <div class="card">
+      <h2>How does Folio Drop share files without cloud servers?</h2>
+      <p>Folio Drop discovers nearby Folio devices on the same local Wi-Fi network and transfers files directly peer-to-peer with explicit Accept/Reject confirmation.</p>
+    </div>
+
+    <div class="card">
+      <h2>Where are my exported PDFs and Library folders saved?</h2>
+      <p>Library folders and saved PDFs stay privately on-device. Tapping Download on Android saves files directly to your device Downloads folder (<code>Download/</code>).</p>
     </div>
 
     <div class="card">
