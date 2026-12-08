@@ -128,28 +128,6 @@ Install directly on Android or Windows PC/Laptop from [GitHub Releases](../../re
 
 ---
 
-## Build From Source
-
-```bash
-# Install dependencies
-flutter pub get
-
-# Run static analyzer and automated tests
-flutter analyze
-flutter test
-
-# Run on Web (Chrome)
-flutter run -d chrome
-
-# Build optimized release APKs (per-ABI)
-flutter build apk --release --split-per-abi
-
-# Build release Web bundle
-flutter build web --release
-```
-
----
-
 ## License and Attribution
 
 - **Software Type**: Freeware (Free for users to download and use)
