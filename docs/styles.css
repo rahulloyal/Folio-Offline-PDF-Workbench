@@ -40,8 +40,9 @@ header {
 }
 
 .brand {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 600;
   color: var(--ink-primary);
   text-decoration: none;
   letter-spacing: -0.02em;
@@ -146,6 +147,101 @@ h1 {
   font-size: 0.78rem;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   margin-bottom: 12px;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.plan-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.plan-box.featured {
+  background: #17181b;
+  color: #ffffff;
+  border-color: rgba(232, 199, 90, 0.45);
+}
+
+.plan-box .plan-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.plan-box.featured .plan-tag {
+  color: #f3ce5a;
+}
+
+.plan-box .plan-name {
+  font-weight: 600;
+  font-size: 1.02rem;
+  margin: 4px 0 6px;
+}
+
+.plan-box .plan-price {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.plan-box .plan-sub {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  margin: 4px 0 10px;
+}
+
+.plan-box.featured .plan-sub {
+  color: #c4c5cc;
+}
+
+.plan-box ul {
+  margin: 0 0 0 16px;
+  padding: 0;
+  font-size: 0.84rem;
+  color: var(--ink-secondary);
+}
+
+.plan-box.featured ul {
+  color: #e6e6eb;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 10px;
+}
+
+table.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+table.spec-table th,
+table.spec-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+}
+
+table.spec-table th {
+  font-weight: 600;
+  color: var(--ink-primary);
+  background: var(--canvas);
+}
+
+table.spec-table td {
+  color: var(--ink-secondary);
 }
 
 footer {

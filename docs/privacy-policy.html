@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Folio Offline PDF Workbench</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" href="folio-logo.png" />
+  <link rel="apple-touch-icon" href="folio-logo.png" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,33 +18,35 @@
       </a>
       <nav>
         <a href="index.html">Overview</a>
+        <a href="index.html#pricing">Pricing</a>
         <a class="active" href="privacy-policy.html">Privacy Policy</a>
         <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="refund-policy.html">Refund Policy</a>
         <a href="support.html">Support</a>
       </nav>
     </header>
 
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective Date: December 8, 2026 &middot; App: Folio — Offline PDF Workbench (com.foliopdf.app.folio_pdf) &middot; Version 1.2.0</p>
+    <p class="meta">Effective Date: December 8, 2026 &middot; App: Folio — Offline PDF Workbench (com.foliopdf.app.folio_pdf) &middot; Developer: Shru Inc. (Individual, India)</p>
 
     <div class="card">
       <h2>1. Overview &amp; On-Device Processing</h2>
-      <p>Folio — Offline PDF Workbench (&ldquo;Folio&rdquo;, &ldquo;the App&rdquo;) is developed and published by <strong>Rahul Loyal Dalmas</strong> in association with <strong>Shruhh Inc</strong> (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;), based in India.</p>
+      <p>Folio — Offline PDF Workbench (&ldquo;Folio&rdquo;, &ldquo;the App&rdquo;) is developed and published by <strong>Shru Inc.</strong> (operated as an individual software developer in India, &ldquo;we&rdquo;, &ldquo;us&rdquo;, or &ldquo;our&rdquo;).</p>
       <p>Folio is built as an offline-first, on-device PDF utility for Android, Windows Desktop, and Web. All document summarization, question answering, OCR, translation processing, merging, splitting, conversion, scanning enhancement, watermarking, watermark analysis and removal, signing, redaction, form editing, comparison, and encryption/decryption run locally on your device. Your PDF files and document contents never leave your device through Folio.</p>
     </div>
 
     <div class="card">
       <h2>2. Optional Account &amp; Information We Process</h2>
-      <p>Signing in is completely optional&mdash;you can select <strong>Continue offline for now</strong> to use Folio&rsquo;s PDF tools without creating an account. If you choose to sign in or sign up using Email &amp; Password or Google Sign-In (powered by Firebase Authentication), we process only:</p>
+      <p>Signing in is completely optional&mdash;you can select <strong>Continue offline for now</strong> to use Folio&rsquo;s PDF tools without creating an account. Depending on the features you use, Folio processes only the minimum data needed:</p>
       <ul>
-        <li>Email address and optional display name for account login and password recovery</li>
-        <li>Firebase user ID and authentication provider metadata</li>
-        <li>Transactional account emails (Welcome email, sign-in alerts, and password-change/reset notices)</li>
+        <li><strong>Account &amp; Single-Device Login (Firebase Authentication):</strong> Email address, optional display name, Firebase user ID, and authentication provider metadata solely for login, password recovery, security alerts, and enforcing the 1-device login limit.</li>
+        <li><strong>Regional Pricing Detection (INR vs. USD):</strong> Device locale/timezone and a transient country-code lookup when online solely to display INR (&rupee;) in India and USD ($) outside India. Precise GPS location and IP addresses are never stored.</li>
+        <li><strong>Plan &amp; Usage Preferences:</strong> Selected/active plan tier and daily/monthly tool limit counters stored locally on your device.</li>
       </ul>
       <p><strong>What We Never Collect:</strong></p>
       <ul>
         <li>PDF file contents, document titles, extracted text, images, scans, signatures, annotations, or document passwords</li>
-        <li>Contacts, precise GPS location, financial/payment information, or Google Advertising ID (AAID)</li>
+        <li>Contacts, precise GPS location, or Google Advertising ID (AAID)</li>
         <li>Cross-site tracking cookies or advertisements (Folio contains zero ad networks)</li>
       </ul>
     </div>
@@ -72,7 +76,7 @@
         <li><strong>Storage / Media Picker (SAF):</strong> Accesses only PDF or image files you explicitly pick; legacy <code>WRITE_EXTERNAL_STORAGE</code> (<code>maxSdkVersion=28</code>) is used only when saving exports on Android 9 and earlier.</li>
         <li><strong>Camera:</strong> Used solely when you tap <em>Scan to PDF</em> or the <em>Scan Home Widget</em> to capture document pages.</li>
         <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used for export download status, incoming Folio Drop Accept/Reject prompts, and optional product announcements.</li>
-        <li><strong>Network / Wi-Fi / Multicast:</strong> Used for optional Firebase Authentication, security notifications, and local Wi-Fi Folio Drop peer discovery.</li>
+        <li><strong>Network / Wi-Fi / Multicast:</strong> Used for optional Firebase Authentication, security notifications, transient country-code lookup for regional pricing (INR/USD), and local Wi-Fi Folio Drop peer discovery.</li>
       </ul>
     </div>
 
@@ -88,24 +92,33 @@
         <li><strong>Permanent Account Deletion:</strong> Open <em>Settings &rarr; Delete Account Permanently</em> inside Folio at any time to immediately and permanently delete your Firebase Authentication account and credentials.</li>
         <li><strong>Delete Local Documents &amp; Folders:</strong> Delete individual PDFs or folders anytime inside the Library screen.</li>
         <li><strong>Uninstall Control:</strong> Uninstalling Folio erases all local preferences, caches, and app-private Library files.</li>
-        <li><strong>Statutory Privacy Rights:</strong> Under India&rsquo;s Digital Personal Data Protection (DPDP) Act, EU/UK GDPR, and US state privacy laws, contact <a href="mailto:itsrahulloyaldalmas@gmail.com">itsrahulloyaldalmas@gmail.com</a> for any privacy or account removal assistance.</li>
+        <li><strong>Statutory Privacy Rights:</strong> Under India&rsquo;s Digital Personal Data Protection (DPDP) Act, EU/UK GDPR, and US state privacy laws, contact <a href="mailto:tharasarthi@gmail.com">tharasarthi@gmail.com</a> for any privacy or account removal assistance.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>8. Security, Updates &amp; Contact</h2>
+      <h2>8. Refund &amp; Cancellation Policy</h2>
+      <ul>
+        <li><strong>Non-Refundable Once Used:</strong> Once a paid plan (24-Hour Pass, Monthly, or Annual) has been purchased and any paid feature, tool, or quota is used, no refund will be issued.</li>
+        <li><strong>7-Day Unused Refund Window:</strong> You may request a full refund within 7 days of the purchase date strictly if you have not used any paid feature or quota under that plan.</li>
+        <li><strong>Single-Device Login &amp; Cancellation:</strong> Each plan allows 1 active device login only. You can cancel an active plan anytime inside the app to stop future renewals.</li>
+        <li><strong>How to Request:</strong> Email <a href="mailto:tharasarthi@gmail.com">tharasarthi@gmail.com</a> within 7 days of purchase with your account email and transaction reference ID. See our full <a href="refund-policy.html">Refund Policy</a>.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>9. Security, Updates &amp; Contact</h2>
       <p>On-device file security depends on your operating system&rsquo;s screen lock and storage protections. When using Protect PDF to encrypt documents, remember your password carefully&mdash;we cannot recover lost document passwords.</p>
       <p>Any updates to this Privacy Policy will appear inside Folio and on this page with an updated Effective Date.</p>
       <p>
-        <strong>Developer:</strong> Rahul Loyal Dalmas<br />
-        <strong>Organization:</strong> Shruhh Inc<br />
+        <strong>Developer:</strong> Shru Inc. (Individual Software Developer)<br />
         <strong>Country:</strong> India<br />
-        <strong>Support Email:</strong> <a href="mailto:itsrahulloyaldalmas@gmail.com">itsrahulloyaldalmas@gmail.com</a>
+        <strong>Contact Email:</strong> <a href="mailto:tharasarthi@gmail.com">tharasarthi@gmail.com</a>
       </p>
     </div>
 
     <footer>
-      <a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="support.html">Support</a> &middot; &copy; 2026 Rahul Loyal Dalmas / Shruhh Inc
+      <a href="terms.html">Terms &amp; Conditions</a> &middot; <a href="refund-policy.html">Refund Policy</a> &middot; <a href="support.html">Support</a> &middot; &copy; 2026 Shru Inc. (India)
     </footer>
   </div>
 </body>

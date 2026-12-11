@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="180" y1="120" x2="850" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#272522"/>
+      <stop offset="1" stop-color="#141414"/>
+    </linearGradient>
+    <linearGradient id="rearPaper" x1="250" y1="200" x2="770" y2="820" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B0AAA0"/>
+      <stop offset="1" stop-color="#8F897F"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="340" y1="210" x2="690" y2="810" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F7F5F2"/>
+    </linearGradient>
+    <linearGradient id="scan" x1="512" y1="435" x2="512" y2="625" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F59E0B" stop-opacity=".46"/>
+      <stop offset=".45" stop-color="#F59E0B" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#D97706" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="210" y1="432" x2="814" y2="432" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D97706"/>
+      <stop offset=".5" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="205" fill="url(#bg)"/>
+  <rect x="66" y="66" width="892" height="892" rx="203" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="4"/>
+  <rect x="295" y="218" width="434" height="590" rx="44" transform="rotate(-9 512 512)" fill="url(#rearPaper)" opacity=".92"/>
+  <rect x="294" y="212" width="436" height="600" rx="46" fill="url(#paper)"/>
+  <rect x="342" y="262" width="96" height="114" rx="14" fill="#DDD9D2"/>
+  <rect x="466" y="266" width="160" height="14" rx="7" fill="#D5D0C8"/>
+  <rect x="466" y="308" width="204" height="14" rx="7" fill="#D5D0C8"/>
+  <rect x="466" y="350" width="154" height="14" rx="7" fill="#D5D0C8"/>
+  <rect x="294" y="438" width="436" height="186" fill="url(#scan)"/>
+  <rect x="342" y="644" width="184" height="14" rx="7" fill="#D5D0C8"/>
+  <rect x="342" y="684" width="136" height="14" rx="7" fill="#D5D0C8"/>
+  <rect x="200" y="414" width="624" height="36" rx="18" fill="url(#bar)"/>
+  <path d="M582 742C604 714 612 686 616 654C619 628 625 606 634 594C640 586 643 604 637 628C631 652 619 676 612 696C607 712 612 724 624 717C635 710 644 690 652 678C659 666 663 681 669 693C675 704 686 698 697 686" stroke="#141414" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
