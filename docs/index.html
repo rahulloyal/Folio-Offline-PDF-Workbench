@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="folio-logo.png" />
   <link rel="apple-touch-icon" href="folio-logo.png" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
   <div class="container">
@@ -68,6 +69,9 @@
             <li>3 workflows (5 steps) &middot; 12 files/folder</li>
             <li>1 device login only</li>
           </ul>
+          <p style="margin-top:12px;">
+            <button class="btn plan-pay-btn" type="button" data-tier="dayPass" data-amount="2900" data-currency="INR" data-label="Folio 24-Hour Pass (₹29)" style="width:100%;border:0;cursor:pointer;">Purchase Now</button>
+          </p>
         </div>
 
         <div class="plan-box featured">
@@ -82,6 +86,9 @@
             <li>10 workflows (8 steps) &middot; 30 files/folder</li>
             <li>1 device login only</li>
           </ul>
+          <p style="margin-top:12px;">
+            <button class="btn plan-pay-btn" type="button" data-tier="monthly" data-amount="24900" data-currency="INR" data-label="Folio Monthly Plan (₹249)" style="width:100%;border:0;cursor:pointer;background:#f3ce5a;color:#141414;">Purchase Now</button>
+          </p>
         </div>
 
         <div class="plan-box">
@@ -96,8 +103,13 @@
             <li>30 workflows (15 steps) &middot; 100 files/folder</li>
             <li>1 device login only</li>
           </ul>
+          <p style="margin-top:12px;">
+            <button class="btn plan-pay-btn" type="button" data-tier="yearly" data-amount="139900" data-currency="INR" data-label="Folio Annual Plan (₹1,399)" style="width:100%;border:0;cursor:pointer;">Purchase Now</button>
+          </p>
         </div>
       </div>
+
+      <div id="rzp-status" role="status" aria-live="polite" style="display:none;margin:10px 0 16px;padding:12px 14px;border-radius:10px;border:1px solid rgba(20,20,20,0.14);background:#f6f5f3;font-size:0.9rem;"></div>
 
       <div class="table-wrap">
         <table class="spec-table">
@@ -192,5 +204,6 @@
       &copy; 2026 Shru Inc. (India).
     </footer>
   </div>
+  <script src="checkout.js" defer></script>
 </body>
 </html>
