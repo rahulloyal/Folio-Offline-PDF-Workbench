@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Folio — Offline PDF Workbench | Shru Inc.</title>
+  <meta name="folio-payment-api" content="" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" href="folio-logo.png" />
   <link rel="apple-touch-icon" href="folio-logo.png" />
@@ -41,6 +42,13 @@
     <div class="card" id="pricing">
       <h2>Plans &amp; Pricing (INR &amp; USD)</h2>
       <p>All plans support <strong>1 active device login only</strong>. Pricing displays automatically in INR (&#8377;) in India and USD ($) outside India.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 14px;">
+        <input id="folio-checkout-email" type="email" placeholder="Folio account email (optional, for receipt &amp; sync)" style="flex:1;min-width:220px;padding:9px 12px;border-radius:10px;border:1px solid rgba(20,20,20,0.16);background:#f6f5f3;font-size:0.9rem;" />
+        <div role="group" aria-label="Currency selector" style="display:inline-flex;border:1px solid rgba(20,20,20,0.14);border-radius:999px;overflow:hidden;background:#efece7;">
+          <button type="button" class="currency-btn active" data-currency="INR" style="border:0;padding:8px 14px;font-size:0.84rem;font-weight:600;cursor:pointer;background:#141414;color:#ffffff;">INR (&#8377;)</button>
+          <button type="button" class="currency-btn" data-currency="USD" style="border:0;padding:8px 14px;font-size:0.84rem;font-weight:600;cursor:pointer;background:transparent;color:#141414;">USD ($)</button>
+        </div>
+      </div>
 
       <div class="pricing-grid">
         <div class="plan-box">
