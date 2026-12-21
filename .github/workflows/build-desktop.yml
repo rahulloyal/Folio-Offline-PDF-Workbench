@@ -62,7 +62,11 @@ jobs:
           fi
           gh api "repos/${{ github.repository }}/releases/assets/${ASSET_ID}" -H "Accept: application/octet-stream" > electron-app.zip
           mkdir -p electron/app
-          unzip -q electron-app.zip -d electron/app
+          if command -v unzip >/dev/null 2>&1; then
+            unzip -q electron-app.zip -d electron/app
+          else
+            powershell -NoProfile -Command "Expand-Archive -Path electron-app.zip -DestinationPath electron/app -Force"
+          fi
           rm -f electron-app.zip
 
       - name: Install Electron dependencies
