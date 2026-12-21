@@ -1,0 +1,143 @@
+{
+  "name": "folio-pdf",
+  "productName": "Folio",
+  "version": "2.1.0",
+  "description": "Folio — Offline PDF Workbench (Summarizer, Reader, Editor, OCR & Workflows)",
+  "author": {
+    "name": "Shruhh Inc · Rahul Loyal Dalmas",
+    "email": "itsrahulloyaldalmas@gmail.com"
+  },
+  "homepage": "https://rahulloyal.github.io/Folio-Offline-PDF-Workbench",
+  "main": "main.js",
+  "desktopName": "folio-pdf.desktop",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis",
+    "dist:win": "electron-builder --win nsis",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:mac": "electron-builder --mac dmg zip"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "pdfjs-dist": "^6.5.438"
+  },
+  "build": {
+    "appId": "com.foliopdf.app.folio_pdf",
+    "productName": "Folio",
+    "copyright": "Copyright © 2026 Shruhh Inc · Rahul Loyal Dalmas",
+    "asar": true,
+    "asarUnpack": [
+      "icon.ico",
+      "app/icons/**/*"
+    ],
+    "compression": "maximum",
+    "directories": {
+      "output": "../release/pc-build",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "folio_drop.js",
+      "icon.ico",
+      "app/**/*",
+      "!app/canvaskit/**/*.symbols",
+      "!app/canvaskit/skwasm*",
+      "!app/canvaskit/wimp*",
+      "!app/canvaskit/experimental_webparagraph/**/*",
+      "!app/flutter_service_worker.js",
+      "!node_modules/**/*"
+    ],
+    "afterPack": "./scripts/after-pack.js",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "Folio-Setup-v${version}-x64.exe"
+    },
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF Document",
+        "mimeType": "application/pdf",
+        "role": "Viewer"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "app/icons/Icon-512.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "dmg": {
+      "title": "Folio",
+      "artifactName": "Folio-v${version}-mac-${arch}.${ext}"
+    },
+    "linux": {
+      "category": "Office;Utility",
+      "icon": "app/icons/Icon-512.png",
+      "executableName": "folio-pdf",
+      "syncDesktopName": true,
+      "synopsis": "Folio — Offline PDF Workbench (Summarizer, Reader, Editor, OCR & Workflows)",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Folio-v${version}-linux-${arch}.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "Folio",
+          "Comment": "Offline PDF Workbench (Summarizer, Reader, Editor, OCR & Workflows)"
+        }
+      }
+    },
+    "nsis": {
+      "include": "build-resources/installer.nsh",
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "shortcutName": "Folio",
+      "uninstallDisplayName": "Folio",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    }
+  }
+}

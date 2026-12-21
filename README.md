@@ -5,11 +5,11 @@
 <h1 align="center">Folio - Offline PDF Workbench</h1>
 
 <p align="center">
-  <strong>40-Tool Offline PDF Workbench, Visual Workflow Studio, 3D Book Reader, PDF Reader &amp; Editor, Document Scanner, Library Folders, and Local Wi-Fi Sharing (Folio Drop) for Android, Windows, and Web.</strong>
+  <strong>40-Tool Offline PDF Workbench, Visual Workflow Studio, 3D Book Reader, PDF Reader &amp; Editor, Document Scanner, Library Folders, and Local Wi-Fi Sharing (Folio Drop) for Android, Windows, Linux, macOS, and Web.</strong>
 </p>
 
 <p align="center">
-  Freeware &middot; On-Device PDF Processing &middot; Zero AI APIs &middot; Version 1.2.0 (Build 3)
+  Freeware &middot; On-Device PDF Processing &middot; Zero AI APIs &middot; Version 2.1.0 (Build 8)
 </p>
 
 <p align="center">
@@ -24,14 +24,16 @@ Folio is a freeware, cross-platform Flutter &amp; Electron application for readi
 
 ---
 
-## Download (Release v1.2.0)
+## Download (Release v2.1.0)
 
-Install directly on Android or Windows PC/Laptop from [GitHub Releases](../../releases):
+Install directly on Windows, Linux, macOS, or Android from [GitHub Releases](../../releases):
 
 | Platform | File Name | Version | Architecture | Recommended For |
 | --- | --- | --- | --- | --- |
-| **Android** | `Folio-v1.2.0-arm64.apk` | `1.2.0` (Build `3`) | ARM64 (`arm64-v8a`) | Modern Android phones and tablets (Recommended) |
-| **Windows** | `Folio-Setup-v1.2.0-x64.exe` | `1.2.0` | Windows 64-bit (`x64`) | Windows laptops and desktop PCs (NSIS Installer) |
+| **Windows** | `Folio-Setup-v2.1.0-x64.exe` | `2.1.0` | Windows 64-bit (`x64`) | Windows 10 / 11 laptops and desktop PCs (NSIS Installer) |
+| **macOS** | `Folio-v2.1.0-mac-arm64.dmg` / `Folio-v2.1.0-mac-x64.dmg` | `2.1.0` | Apple Silicon (`arm64`) & Intel (`x64`) | macOS laptops and desktop Macs (DMG / ZIP) |
+| **Linux** | `Folio-v2.1.0-linux-x64.AppImage` / `Folio-v2.1.0-linux-x64.deb` | `2.1.0` | Linux 64-bit (`x64`) | Ubuntu, Debian, Fedora, Arch & all Linux desktops |
+| **Android** | `Folio-v1.5.0-arm64.apk` | `1.5.0` | ARM64 (`arm64-v8a`) | Modern Android phones and tablets (Recommended) |
 
 ---
 
@@ -121,10 +123,32 @@ Install directly on Android or Windows PC/Laptop from [GitHub Releases](../../re
 
 ## Privacy and Technical Stack
 
-- **Framework**: Flutter (Dart) targeting Android, Web, and Windows Desktop (Electron wrapper) from a single codebase.
+- **Framework**: Flutter (Dart) targeting Android, Web, Windows, Linux, and macOS Desktop (Electron wrapper) from a single codebase.
 - **On-Device PDF Processing**: No external LLM/AI endpoints and zero cloud uploads of your PDF documents.
 - **Optional Cloud Services**: Firebase Authentication, Cloud Messaging broadcasts toggle, and Firebase Analytics diagnostics (documented in our [Privacy Policy](https://rahulloyal.github.io/Folio-Offline-PDF-Workbench/privacy-policy.html)).
 - **Responsive Design**: Mobile-first bottom navigation scaling cleanly to a desktop navigation rail above `840px`.
+
+---
+
+## Build From Source
+
+```bash
+# Install dependencies
+flutter pub get
+
+# Run static analyzer and automated tests
+flutter analyze
+flutter test
+
+# Run on Web (Chrome)
+flutter run -d chrome
+
+# Build optimized release APKs (per-ABI)
+flutter build apk --release --split-per-abi
+
+# Build release Web bundle
+flutter build web --release
+```
 
 ---
 

@@ -1,0 +1,119 @@
+name: Build Desktop Installers (Windows, Linux, macOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to package (e.g. v2.1.0)'
+        required: false
+        default: ''
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-desktop:
+    name: Build ${{ matrix.os_name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os_name: Windows
+            runner: windows-latest
+            npm_script: dist:win
+          - os_name: Linux
+            runner: ubuntu-latest
+            npm_script: dist:linux
+          - os_name: macOS
+            runner: macos-latest
+            npm_script: dist:mac
+
+    runs-on: ${{ matrix.runner }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: electron/package-lock.json
+
+      - name: Prepare electron/app bundle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if [ -f "electron/app/main.dart.js" ]; then
+            echo "Using committed electron/app bundle."
+            exit 0
+          fi
+          BUNDLE_TAG="bundle-${TARGET_TAG}"
+          ASSET_ID=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.tag_name == \"${BUNDLE_TAG}\" or .name == \"${BUNDLE_TAG}\") | .assets[] | select(.name | endswith(\".zip\")) | .id" | head -n1)
+          if [ -z "$ASSET_ID" ]; then
+            echo "Error: Could not find bundle asset for ${BUNDLE_TAG}"
+            exit 1
+          fi
+          gh api "repos/${{ github.repository }}/releases/assets/${ASSET_ID}" -H "Accept: application/octet-stream" > electron-app.zip
+          mkdir -p electron/app
+          unzip -q electron-app.zip -d electron/app
+          rm -f electron-app.zip
+
+      - name: Install Electron dependencies
+        working-directory: electron
+        run: npm ci
+
+      - name: Build ${{ matrix.os_name }} installer
+        working-directory: electron
+        run: npm run ${{ matrix.npm_script }}
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Folio-${{ matrix.os_name }}-Installers
+          path: |
+            release/pc-build/*.exe
+            release/pc-build/*.AppImage
+            release/pc-build/*.deb
+            release/pc-build/*.dmg
+            release/pc-build/*.zip
+          if-no-files-found: error
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: build-desktop
+    if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all platform installers
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: List release assets
+        run: ls -lh release-assets
+
+      - name: Create GitHub Release with Windows, Linux & macOS Installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TARGET_TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          if gh release view "$TARGET_TAG" >/dev/null 2>&1; then
+            gh release upload "$TARGET_TAG" release-assets/* --clobber
+          else
+            gh release create "$TARGET_TAG" release-assets/* \
+              --title "Folio $TARGET_TAG (Windows, Linux & macOS)" \
+              --notes "Cross-platform desktop release for Windows (.exe), Linux (.AppImage & .deb), and macOS (.dmg & .zip)."
+          fi
+          # Remove temporary draft bundle release if present
+          DRAFT_ID=$(gh api "repos/${{ github.repository }}/releases" --jq ".[] | select(.draft == true and (.tag_name == \"bundle-${TARGET_TAG}\" or .name == \"bundle-${TARGET_TAG}\")) | .id" | head -n1)
+          if [ -n "$DRAFT_ID" ]; then
+            gh api -X DELETE "repos/${{ github.repository }}/releases/${DRAFT_ID}" || true
+          fi
