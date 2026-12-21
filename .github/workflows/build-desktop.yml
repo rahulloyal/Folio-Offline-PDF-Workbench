@@ -109,10 +109,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TARGET_TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          if gh release view "$TARGET_TAG" >/dev/null 2>&1; then
-            gh release upload "$TARGET_TAG" release-assets/* --clobber
+          if gh release view "$TARGET_TAG" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$TARGET_TAG" release-assets/* --repo "${{ github.repository }}" --clobber
           else
             gh release create "$TARGET_TAG" release-assets/* \
+              --repo "${{ github.repository }}" \
               --title "Folio $TARGET_TAG (Windows, Linux & macOS)" \
               --notes "Cross-platform desktop release for Windows (.exe), Linux (.AppImage & .deb), and macOS (.dmg & .zip)."
           fi

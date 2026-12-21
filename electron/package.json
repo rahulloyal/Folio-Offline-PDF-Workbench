@@ -16,7 +16,7 @@
     "dist": "electron-builder --win nsis",
     "dist:win": "electron-builder --win nsis",
     "dist:linux": "electron-builder --linux AppImage deb",
-    "dist:mac": "electron-builder --mac dmg zip"
+    "dist:mac": "electron-builder --mac dmg zip --arm64 --x64"
   },
   "devDependencies": {
     "electron": "^45.6.1",
