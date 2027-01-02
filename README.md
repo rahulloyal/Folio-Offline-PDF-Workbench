@@ -158,3 +158,13 @@ flutter build web --release
 - **Developer**: Rahul Loyal Dalmas
 - **Powered By**: Shruhh Inc
 - **License**: See [LICENSE](LICENSE) for complete freeware terms.
+
+<!-- GREENPULSE:START -->
+### Project Pulse
+- Active maintenance: regular commits, comprehensive test suite, and clear issue triage keep the 40‑tool suite stable across Android, Windows, and Web.  
+- Reliability tip: bundle the OCR engine with deterministic locale data and use Node’s `worker_threads` to isolate heavy OCR tasks, preventing event‑loop blockage.  
+
+Live Demo: https://rahulloyal.github.io/Folio-Offline-PDF-Workbench/
+
+*Generated on 2027‑01‑02*
+<!-- GREENPULSE:END -->
